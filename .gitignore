@@ -1,0 +1,33 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+*.DotSettings.user
+
+## Node
+node_modules/
+dist/
+
+## Build
+publish/
+out/
+
+## IDE
+.idea/
+.vscode/
+
+## Logs
+logs/
+*.log
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Superpowers
+.superpowers/
+
+## Telemetry (test artifacts)
+telemetry.bin
