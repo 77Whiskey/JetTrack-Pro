@@ -97,4 +97,30 @@ public class MockInjectorTests : IDisposable
         payload.WeightOnWheelsLeft.Should().Be(0f);
         payload.EngMaster1.Should().Be(1f);
     }
+
+    [Fact]
+    public void SimulateRotation_Generates3DegreesPerSecondPitchRate()
+    {
+        var injector = new MockTelemetryInjector(_filePath);
+        var simulator = new PhysicsSimulator(injector);
+
+        var frames = simulator.SimulateRotation(
+            startPitch: 0f,
+            targetPitch: 15f,
+            rateDegreesPerSecond: 3.0f,
+            startSimTime: 10.0
+        );
+
+        // At 3 deg/s from 0 to 15 degrees = 5 seconds = 100 frames at 20Hz
+        frames.Should().HaveCount(100);
+
+        // First frame should be near 0 pitch
+        frames[0].PitchAngle.Should().BeApproximately(0.15f, 0.01f); // 3deg/s * 0.05s
+
+        // Last frame should be at target
+        frames[^1].PitchAngle.Should().BeApproximately(15.0f, 0.01f);
+
+        // SimulationTime should increment by 0.05 per frame
+        (frames[1].SimulationTime - frames[0].SimulationTime).Should().BeApproximately(0.05, 0.001);
+    }
 }
