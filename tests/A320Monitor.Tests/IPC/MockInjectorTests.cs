@@ -61,4 +61,40 @@ public class MockInjectorTests : IDisposable
         var (header, _, _) = TelemetryFrame.Deserialize(bytes);
         header.HasValidMagic().Should().BeTrue();
     }
+
+    [Fact]
+    public void FluentApi_WritesCorrectValues()
+    {
+        var injector = new MockTelemetryInjector(_filePath);
+        injector
+            .WithSimulationTime(100.5)
+            .WithPitch(7.5f)
+            .WithBank(-3.0f)
+            .WithAltitude(3000f)
+            .WithRadioAltimeter(850f)
+            .WithVerticalSpeed(-800f)
+            .WithIndicatedAirspeed(142f)
+            .WithVerticalAccelerationG(1.05f)
+            .WithGroundSpeed(155f)
+            .WithThrottleLeft(0.85f)
+            .WithWeightOnWheels(false, false, false)
+            .WithEngMasters(true, true)
+            .Write();
+
+        var bytes = File.ReadAllBytes(_filePath);
+        var (_, payload, _) = TelemetryFrame.Deserialize(bytes);
+
+        payload.SimulationTime.Should().Be(100.5);
+        payload.PitchAngle.Should().Be(7.5f);
+        payload.BankAngle.Should().Be(-3.0f);
+        payload.BaroAltitude.Should().Be(3000f);
+        payload.RadioAltimeter.Should().Be(850f);
+        payload.VerticalSpeed.Should().Be(-800f);
+        payload.IndicatedAirspeed.Should().Be(142f);
+        payload.VerticalAccelerationG.Should().Be(1.05f);
+        payload.GroundSpeed.Should().Be(155f);
+        payload.ThrottleLeftInput.Should().Be(0.85f);
+        payload.WeightOnWheelsLeft.Should().Be(0f);
+        payload.EngMaster1.Should().Be(1f);
+    }
 }
