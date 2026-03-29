@@ -108,4 +108,23 @@ public class FlightPhaseEngineTests : IDisposable
 
         _engine.CurrentPhase.Should().Be(FlightPhase.Preflight);
     }
+
+    [Fact]
+    public void CruiseDampening_IsSuppressedFor10SecondsAfterEntry()
+    {
+        // Advance to Cruise
+        _engine.ProcessFrame(new TelemetryPayload { EngMaster1 = 1, EngMaster2 = 1, ParkingBrake = 0 });
+        _engine.ProcessFrame(new TelemetryPayload { ThrottleLeftInput = 0.95f, GroundSpeed = 95f, WeightOnWheelsLeft = 1, EngMaster1 = 1, EngMaster2 = 1 });
+        _engine.ProcessFrame(new TelemetryPayload { WeightOnWheelsLeft = 0, WeightOnWheelsRight = 0, VerticalSpeed = 1500f });
+        _engine.ProcessFrame(new TelemetryPayload { BaroAltitude = 35000, FcuAltitudeTarget = 35000, VerticalSpeed = 0, SimulationTime = 100.0 });
+
+        _engine.CurrentPhase.Should().Be(FlightPhase.Cruise);
+        _engine.PhaseEntrySimTime.Should().Be(100.0);
+
+        // Within 10s of cruise entry -- dampened
+        _engine.IsCruiseDampened(105.0).Should().BeTrue();
+
+        // After 10s -- no longer dampened
+        _engine.IsCruiseDampened(111.0).Should().BeFalse();
+    }
 }

@@ -34,4 +34,13 @@ public sealed class FlightPhaseEngine
             }
         }
     }
+
+    public bool IsCruiseDampened(double currentSimTime)
+    {
+        if (CurrentPhase != FlightPhase.Cruise)
+            return false;
+
+        var elapsed = currentSimTime - PhaseEntrySimTime;
+        return elapsed < _profile.CruiseDampeningConfig.SuppressionDurationSeconds;
+    }
 }
