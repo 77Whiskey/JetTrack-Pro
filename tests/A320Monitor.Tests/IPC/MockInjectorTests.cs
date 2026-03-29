@@ -123,4 +123,41 @@ public class MockInjectorTests : IDisposable
         // SimulationTime should increment by 0.05 per frame
         (frames[1].SimulationTime - frames[0].SimulationTime).Should().BeApproximately(0.05, 0.001);
     }
+
+    [Fact]
+    public void SimulateDescentRate_RampsVerticalSpeed()
+    {
+        var injector = new MockTelemetryInjector(_filePath);
+        var simulator = new PhysicsSimulator(injector);
+
+        var frames = simulator.SimulateDescentRate(
+            startVS: 0f,
+            targetVS: -1200f,
+            rampDurationSeconds: 5f,
+            startSimTime: 0.0,
+            startAltitude: 3000f
+        );
+
+        frames.Should().HaveCount(100); // 5s at 20Hz
+        frames[0].VerticalSpeed.Should().BeApproximately(-12f, 1f); // first step
+        frames[^1].VerticalSpeed.Should().BeApproximately(-1200f, 1f);
+        frames[^1].BaroAltitude.Should().BeLessThan(3000f); // altitude should decrease
+    }
+
+    [Fact]
+    public void SimulateBankTurn_ReachesTargetBank()
+    {
+        var injector = new MockTelemetryInjector(_filePath);
+        var simulator = new PhysicsSimulator(injector);
+
+        var frames = simulator.SimulateBankTurn(
+            startBank: 0f,
+            targetBank: 25f,
+            rateDegreesPerSecond: 5f,
+            startSimTime: 0.0
+        );
+
+        frames.Should().HaveCount(100); // 5s at 20Hz
+        frames[^1].BankAngle.Should().BeApproximately(25f, 0.01f);
+    }
 }
