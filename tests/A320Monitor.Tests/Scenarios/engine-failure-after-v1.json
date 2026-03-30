@@ -1,0 +1,12 @@
+{
+  "name": "Engine Failure After V1",
+  "description": "Single engine failure after V1, asymmetric thrust with bank",
+  "frames": [
+    { "simTime": 0.0,  "pitch": 0.0,  "ra": 0,  "gs": 145, "throttleL": 0.95, "throttleR": 0.95, "n1L": 92, "n1R": 92, "wow": true },
+    { "simTime": 1.0,  "pitch": 2.0,  "ra": 5,  "gs": 150, "throttleL": 0.95, "throttleR": 0.95, "n1L": 93, "n1R": 93, "wow": false },
+    { "simTime": 2.0,  "pitch": 8.0,  "ra": 30, "gs": 148, "throttleL": 0.95, "throttleR": 0.95, "n1L": 0, "n1R": 93, "bank": 5.0, "wow": false },
+    { "simTime": 3.0,  "pitch": 10.0, "ra": 60, "gs": 145, "throttleL": 0.95, "throttleR": 0.95, "n1L": 0, "n1R": 95, "bank": 3.0, "wow": false },
+    { "simTime": 5.0,  "pitch": 12.0, "ra": 150, "gs": 150, "throttleL": 0.0, "throttleR": 0.95, "n1L": 0, "n1R": 95, "bank": 2.0, "wow": false }
+  ],
+  "expectedExceedances": []
+}

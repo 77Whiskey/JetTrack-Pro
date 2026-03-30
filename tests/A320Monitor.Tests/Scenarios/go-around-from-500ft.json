@@ -1,0 +1,12 @@
+{
+  "name": "Go-Around from 500ft",
+  "description": "TOGA thrust initiated at 500ft RA, transition from Approach to Climb",
+  "frames": [
+    { "simTime": 0.0,  "ra": 600,  "vs": -700, "ias": 138, "pitch": 2.5, "bank": 0.0, "gLoad": 1.0, "throttleL": 0.5 },
+    { "simTime": 1.0,  "ra": 500,  "vs": -700, "ias": 137, "pitch": 2.0, "bank": 0.0, "gLoad": 1.0, "throttleL": 0.5 },
+    { "simTime": 2.0,  "ra": 480,  "vs": -200, "ias": 140, "pitch": 8.0, "bank": 0.0, "gLoad": 1.3, "throttleL": 0.95 },
+    { "simTime": 3.0,  "ra": 500,  "vs": 500,  "ias": 145, "pitch": 12.0, "bank": 0.0, "gLoad": 1.2, "throttleL": 0.95, "wow": false },
+    { "simTime": 5.0,  "ra": 800,  "vs": 1500, "ias": 155, "pitch": 15.0, "bank": 0.0, "gLoad": 1.0, "throttleL": 0.95, "wow": false }
+  ],
+  "expectedExceedances": []
+}

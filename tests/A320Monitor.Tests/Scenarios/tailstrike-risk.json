@@ -1,0 +1,16 @@
+{
+  "name": "Tailstrike Risk - Over-Rotation",
+  "description": "Pitch exceeds 10 degrees below 50ft RA during takeoff, triggers WARNING",
+  "frames": [
+    { "simTime": 0.0,  "pitch": 0.0,  "ra": 0,  "gs": 150, "throttleL": 0.95, "wow": true },
+    { "simTime": 1.0,  "pitch": 3.0,  "ra": 0,  "gs": 155, "throttleL": 0.95, "wow": true },
+    { "simTime": 2.0,  "pitch": 7.0,  "ra": 5,  "gs": 158, "throttleL": 0.95, "wow": false },
+    { "simTime": 2.5,  "pitch": 9.0,  "ra": 15, "gs": 160, "throttleL": 0.95, "wow": false },
+    { "simTime": 3.0,  "pitch": 11.0, "ra": 25, "gs": 162, "throttleL": 0.95, "wow": false },
+    { "simTime": 3.5,  "pitch": 13.0, "ra": 40, "gs": 163, "throttleL": 0.95, "wow": false }
+  ],
+  "expectedExceedances": [
+    { "parameter": "Tailstrike", "severity": "Warning", "atFrame": 4 },
+    { "parameter": "Tailstrike", "severity": "Warning", "atFrame": 5 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Normal ILS CAT I Approach",
+  "description": "Clean approach from 3000ft to touchdown, all parameters within limits",
+  "frames": [
+    { "simTime": 0.0,  "ra": 3000, "vs": -700, "ias": 145, "pitch": 3.0, "bank": 0.0, "gs": 155, "gLoad": 1.0, "locCaptured": true, "gsCaptured": true, "gearDown": true },
+    { "simTime": 5.0,  "ra": 2400, "vs": -720, "ias": 143, "pitch": 2.8, "bank": 1.0, "gs": 153, "gLoad": 1.0 },
+    { "simTime": 10.0, "ra": 1800, "vs": -710, "ias": 140, "pitch": 2.5, "bank": -0.5, "gs": 150, "gLoad": 1.0 },
+    { "simTime": 15.0, "ra": 1200, "vs": -700, "ias": 138, "pitch": 2.5, "bank": 0.0, "gs": 148, "gLoad": 1.0 },
+    { "simTime": 20.0, "ra": 800,  "vs": -700, "ias": 137, "pitch": 2.3, "bank": 0.0, "gs": 147, "gLoad": 1.0 },
+    { "simTime": 25.0, "ra": 400,  "vs": -680, "ias": 137, "pitch": 2.0, "bank": 0.0, "gs": 147, "gLoad": 1.0 },
+    { "simTime": 30.0, "ra": 50,   "vs": -400, "ias": 136, "pitch": 3.0, "bank": 0.0, "gs": 146, "gLoad": 1.0 },
+    { "simTime": 31.0, "ra": 0,    "vs": -180, "ias": 135, "pitch": 5.5, "bank": 0.0, "gs": 145, "gLoad": 1.4, "wow": true }
+  ]
+}

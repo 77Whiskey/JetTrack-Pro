@@ -1,0 +1,14 @@
+{
+  "name": "Takeoff Rotation - 3 deg/s",
+  "description": "Normal rotation at exactly 3 degrees per second to 15 degrees",
+  "frames": [
+    { "simTime": 0.0,  "pitch": 0.0,  "ra": 0,  "gs": 150, "throttleL": 0.95, "wow": true },
+    { "simTime": 0.5,  "pitch": 1.5,  "ra": 0,  "gs": 152, "throttleL": 0.95, "wow": true },
+    { "simTime": 1.0,  "pitch": 3.0,  "ra": 2,  "gs": 155, "throttleL": 0.95, "wow": false },
+    { "simTime": 2.0,  "pitch": 6.0,  "ra": 20, "gs": 158, "throttleL": 0.95, "wow": false },
+    { "simTime": 3.0,  "pitch": 9.0,  "ra": 45, "gs": 160, "throttleL": 0.95, "wow": false },
+    { "simTime": 4.0,  "pitch": 12.0, "ra": 80, "gs": 162, "throttleL": 0.95, "wow": false },
+    { "simTime": 5.0,  "pitch": 15.0, "ra": 130, "gs": 165, "throttleL": 0.95, "wow": false }
+  ],
+  "expectedExceedances": []
+}

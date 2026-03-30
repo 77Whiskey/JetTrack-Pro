@@ -1,0 +1,12 @@
+{
+  "name": "Cruise Altitude Change - Soft Cruise Dampening",
+  "description": "Step climb in cruise phase, validates dampening suppresses false positives",
+  "frames": [
+    { "simTime": 0.0,  "altitude": 35000, "fcuAlt": 37000, "vs": 0,    "ias": 250, "pitch": 2.0, "bank": 0.0, "gLoad": 1.0 },
+    { "simTime": 2.0,  "altitude": 35000, "fcuAlt": 37000, "vs": 1000, "ias": 248, "pitch": 4.0, "bank": 0.0, "gLoad": 1.0 },
+    { "simTime": 10.0, "altitude": 36000, "fcuAlt": 37000, "vs": 800,  "ias": 245, "pitch": 3.5, "bank": 0.0, "gLoad": 1.0 },
+    { "simTime": 20.0, "altitude": 36800, "fcuAlt": 37000, "vs": 200,  "ias": 250, "pitch": 2.0, "bank": 0.0, "gLoad": 1.0 },
+    { "simTime": 25.0, "altitude": 37000, "fcuAlt": 37000, "vs": 0,    "ias": 250, "pitch": 2.0, "bank": 0.0, "gLoad": 1.0 }
+  ],
+  "expectedExceedances": []
+}

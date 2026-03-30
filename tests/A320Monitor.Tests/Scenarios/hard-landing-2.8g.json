@@ -1,0 +1,13 @@
+{
+  "name": "Hard Landing - 2.8G",
+  "description": "Touchdown at 2.8G vertical acceleration, triggers WARNING",
+  "frames": [
+    { "simTime": 0.0, "ra": 100, "vs": -600, "ias": 140, "pitch": 3.0, "bank": 0.0, "gLoad": 1.0, "wow": false },
+    { "simTime": 1.0, "ra": 50,  "vs": -500, "ias": 139, "pitch": 4.0, "bank": 0.0, "gLoad": 1.0, "wow": false },
+    { "simTime": 2.0, "ra": 10,  "vs": -400, "ias": 138, "pitch": 5.0, "bank": 0.0, "gLoad": 1.0, "wow": false },
+    { "simTime": 2.5, "ra": 0,   "vs": -350, "ias": 137, "pitch": 5.5, "bank": 0.0, "gLoad": 2.8, "wow": true }
+  ],
+  "expectedExceedances": [
+    { "parameter": "LandingG", "severity": "Warning", "atFrame": 3 }
+  ]
+}

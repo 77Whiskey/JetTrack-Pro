@@ -1,0 +1,15 @@
+{
+  "name": "Unstable Approach - High Sink Rate",
+  "description": "Sink rate exceeds 1000fpm at 800ft AAL, triggers CAUTION",
+  "frames": [
+    { "simTime": 0.0,  "ra": 1200, "vs": -800,  "ias": 142, "pitch": 2.0, "bank": 0.0, "gLoad": 1.0 },
+    { "simTime": 2.0,  "ra": 1000, "vs": -900,  "ias": 145, "pitch": 1.5, "bank": 2.0, "gLoad": 1.0 },
+    { "simTime": 4.0,  "ra": 800,  "vs": -1050, "ias": 148, "pitch": 0.5, "bank": 3.0, "gLoad": 1.0 },
+    { "simTime": 6.0,  "ra": 600,  "vs": -1100, "ias": 150, "pitch": 0.0, "bank": 2.0, "gLoad": 1.0 },
+    { "simTime": 8.0,  "ra": 400,  "vs": -1250, "ias": 152, "pitch": -1.0, "bank": 1.0, "gLoad": 1.0 }
+  ],
+  "expectedExceedances": [
+    { "parameter": "SinkRate", "severity": "Caution", "atFrame": 2 },
+    { "parameter": "SinkRate", "severity": "Warning", "atFrame": 4 }
+  ]
+}
